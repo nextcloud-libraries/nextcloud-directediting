@@ -42,14 +42,21 @@ closeButton.addEventListener('click', () => directEditing.close())
 
 `close()` resolves once `close` was sent to the app, also if the hook failed or took longer than 10 s (`registerDirectEditor(hooks, { closeTimeout })` to change). Calling it again returns the same promise.
 
+If your editor also talks to a legacy interface of its own (like `RichDocumentsMobileInterface`), only use it when `isMobileInterfaceAvailable()` is `false`. Apps that inject both would otherwise get every message twice.
+
 ## Mobile apps
 
-The editor's API is `OCA.DirectEditing`. Check a method before calling it and keep the old behaviour when it is missing:
+The editor's API is `OCA.DirectEditing`. Call it with one script that also tells the app whether the editor has it:
 
 ```js
-typeof window.OCA?.DirectEditing?.close === 'function'
+typeof window.OCA?.DirectEditing?.close === 'function' ? (OCA.DirectEditing.close(), true) : false
 ```
 
-Call `OCA.DirectEditing.close()` and close the webview when the `close` message arrives, which the apps already handle. Don't wait for the result of `evaluateJavaScript`, it doesn't resolve promises. If the method is missing, keep the old per-editor behaviour.
+- `true`: close the webview when the `close` message arrives, which the apps already handle. Keep a timeout of your own a bit above the editor's 10 s, in case the page is gone
+- `false`: the editor doesn't use this library, keep the old per-editor behaviour
+
+`evaluateJavaScript` doesn't wait for promises. On iOS 14+ `callAsyncJavaScript("await OCA.DirectEditing.close()")` can, Android has no equivalent, so waiting for `close` works on both.
+
+`insertAsset(filename, url)` and `focus()` are optional, check them the same way before calling.
 
 Messages from the editor arrive as before: Android gets a call to the `DirectEditingMobileInterface` method with the same name and the payload as JSON string, iOS gets the name, or `{ MessageName, Values }` with a payload, on the `DirectEditingMobileInterface` message handler. See [`MobileMessages`](https://nextcloud-libraries.github.io/nextcloud-directediting/interfaces/MobileMessages.html) for the list.
