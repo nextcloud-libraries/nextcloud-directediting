@@ -1,13 +1,17 @@
 {
-  "include": ["./lib/**/*.ts"],
-  "compilerOptions": {
-    "allowSyntheticDefaultImports": true,
-    "moduleResolution": "node",
-    "target": "ESNext",
-    "module": "esnext",
-    "declaration": true,
-    "strict": true,
-    "noImplicitAny": false,
-    "outDir": "./dist"
-  }
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"include": ["lib"],
+	"compilerOptions": {
+		"rootDir": "lib/",
+		"outDir": "./dist",
+		"strict": true,
+		"declaration": true,
+		"erasableSyntaxOnly": true,
+		"rewriteRelativeImportExtensions": true,
+		"allowImportingTsExtensions": true,
+		"moduleResolution": "bundler",
+		"lib": ["DOM", "ESNext"],
+		"target": "ESNext",
+		"module": "ESNext"
+	}
 }
