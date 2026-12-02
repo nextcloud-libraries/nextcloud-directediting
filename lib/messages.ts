@@ -67,7 +67,6 @@ export function isMobileInterfaceAvailable(): boolean {
  * Send a message to the mobile app.
  * Android gets a call to the method with the same name and the payload as JSON string,
  * iOS gets the name, or `{ MessageName, Values }` if there is a payload.
- * The message is also posted to the page itself, e.g. for tests.
  *
  * @param name the message name
  * @param args the payload, required for messages that have one
@@ -87,6 +86,4 @@ export function sendMobileMessage<K extends MobileMessageName>(name: K, ...args:
 	}
 
 	w.webkit?.messageHandlers?.[INTERFACE]?.postMessage(message)
-
-	window.postMessage(message, window.location.origin)
 }

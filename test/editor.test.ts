@@ -17,22 +17,22 @@ beforeEach(() => {
 
 afterEach(() => {
 	delete w.DirectEditingMobileInterface
-	delete w.OCA
+	delete w.OCP
 	vi.useRealTimers()
 	vi.restoreAllMocks()
 })
 
 describe('registerDirectEditor', () => {
-	it('exposes the API as OCA.DirectEditing', () => {
+	it('exposes the API as OCP.DirectEditing', () => {
 		const api = registerDirectEditor()
-		expect(w.OCA.DirectEditing).toBe(api)
+		expect(w.OCP.DirectEditing).toBe(api)
 		expect(api.apiVersion).toBe(1)
 	})
 
-	it('keeps what is already on OCA', () => {
-		w.OCA = { Text: { foo: 1 } }
+	it('keeps what is already on OCP', () => {
+		w.OCP = { Toast: { foo: 1 } }
 		registerDirectEditor()
-		expect(w.OCA.Text).toEqual({ foo: 1 })
+		expect(w.OCP.Toast).toEqual({ foo: 1 })
 	})
 
 	it('only exposes the optional methods the editor implements', () => {
@@ -46,7 +46,7 @@ describe('registerDirectEditor', () => {
 	it('passes insertAsset through', () => {
 		const insertAsset = vi.fn()
 		registerDirectEditor({ insertAsset })
-		w.OCA.DirectEditing.insertAsset('a.png', 'https://example.com/a.png')
+		w.OCP.DirectEditing.insertAsset('a.png', 'https://example.com/a.png')
 		expect(insertAsset).toHaveBeenCalledWith('a.png', 'https://example.com/a.png')
 	})
 })

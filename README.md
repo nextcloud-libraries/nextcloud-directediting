@@ -46,16 +46,16 @@ If your editor also talks to a legacy interface of its own (like `RichDocumentsM
 
 ## Mobile apps
 
-The editor's API is `OCA.DirectEditing`. Call it with one script that also tells the app whether the editor has it:
+The editor's API is `OCP.DirectEditing`. Call it with one script that also tells the app whether the editor has it:
 
 ```js
-typeof window.OCA?.DirectEditing?.close === 'function' ? (OCA.DirectEditing.close(), true) : false
+typeof window.OCP?.DirectEditing?.close === 'function' ? (OCP.DirectEditing.close(), true) : false
 ```
 
 - `true`: close the webview when the `close` message arrives, which the apps already handle. Keep a timeout of your own a bit above the editor's 10 s, in case the page is gone
 - `false`: the editor doesn't use this library, keep the old per-editor behaviour
 
-`evaluateJavaScript` doesn't wait for promises. On iOS 14+ `callAsyncJavaScript("await OCA.DirectEditing.close()")` can, Android has no equivalent, so waiting for `close` works on both.
+`evaluateJavaScript` doesn't wait for promises. On iOS 14+ `callAsyncJavaScript("await OCP.DirectEditing.close()")` can, Android has no equivalent, so waiting for `close` works on both.
 
 `insertAsset(filename, url)` and `focus()` are optional, check them the same way before calling.
 

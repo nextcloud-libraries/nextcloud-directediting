@@ -26,7 +26,7 @@ export interface DirectEditorHooks {
 }
 
 /**
- * What the mobile apps call, available as `OCA.DirectEditing`.
+ * What the mobile apps call, available as `OCP.DirectEditing`.
  * Apps check optional methods with `typeof` before calling them.
  */
 export interface DirectEditingApi {
@@ -46,12 +46,12 @@ export interface RegisterOptions {
 	closeTimeout?: number
 }
 
-interface OCAWindow {
-	OCA?: { DirectEditing?: DirectEditingApi }
+interface OCPWindow {
+	OCP?: { DirectEditing?: DirectEditingApi }
 }
 
 /**
- * Register the editor's hooks as `OCA.DirectEditing` for the mobile apps.
+ * Register the editor's hooks as `OCP.DirectEditing` for the mobile apps.
  * Use the returned API for the editor's own close button too, so both share one close.
  *
  * @param hooks what the editor supports
@@ -75,9 +75,9 @@ export function registerDirectEditor(hooks: DirectEditorHooks = {}, options: Reg
 		api.focus = hooks.focus
 	}
 
-	const w = window as unknown as OCAWindow
-	w.OCA ??= {}
-	w.OCA.DirectEditing = api
+	const w = window as unknown as OCPWindow
+	w.OCP ??= {}
+	w.OCP.DirectEditing = api
 	return api
 }
 

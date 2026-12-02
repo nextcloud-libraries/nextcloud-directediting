@@ -73,10 +73,11 @@ describe('sendMobileMessage', () => {
 		expect(postMessage).toHaveBeenCalledWith({ MessageName: 'fileRename', Values: { NewName: 'b.md' } })
 	})
 
-	it('posts the message to the page', () => {
+	it('does not post the message to the page', () => {
+		// editors like richdocuments handle page messages, a self-posted close would close again
 		const postMessage = vi.spyOn(window, 'postMessage')
-		sendMobileMessage('downloadAs', { URL: 'https://example.com/f', Type: 'print' })
-		expect(postMessage).toHaveBeenCalledWith({ MessageName: 'downloadAs', Values: { URL: 'https://example.com/f', Type: 'print' } }, window.location.origin)
+		sendMobileMessage('close')
+		expect(postMessage).not.toHaveBeenCalled()
 	})
 
 	it('works without a mobile app', () => {
